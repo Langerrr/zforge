@@ -6,8 +6,8 @@
 and planning contracts and the evidence scale they describe
 **Evidence base:** `tuurny/_retro_notes/2026-12-01_arms-amr_audit_ratchet_and_workflow_overconstraining.md`
 §3, the owner's ruling; `tuurny/_retro_notes/2026-12-01_arms-amr_planner_re-audit_of_milestones_6_and_8.md`
-and its facts file E — twenty phases of two milestones, measured from their merge commits and
-session transcripts.
+and `2026-12-01_arms-amr_planner_re-audit_facts/E_workflow_mechanics.md` beside it — twenty phases of
+two milestones, measured from their merge commits and session transcripts.
 
 ---
 
