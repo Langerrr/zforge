@@ -2,83 +2,66 @@
 name: template-conventions
 description: >
   This skill should be used when the user asks to "plan a feature", "what goes
-  in the phase file", "which file owns this", "what evidence class is this",
-  "how do I verify a claim no test can settle", "where should this doc go", or
+  in the phase file", "which file owns this", "where should this doc go", or
   when writing, reading or updating any zforge feature document under
-  docs/{feature}/. Provides the template structure, file ownership rules, the
-  two-axis evidence scale for what was executed and what was judged, phase
-  states, and naming conventions.
+  docs/{feature}/. Provides the document tree, what each file is for, who
+  writes it, and the naming conventions.
 ---
 
 # Zforge Template Conventions
 
-Features are documented in `docs/{feature_name}/`, snake_case.
+A feature's documents live in `docs/{feature_name}/`, snake_case, unless the project's instruction file names another place. Each file has one job. The templates are in the plugin's `templates/` directory. A section the feature has no use for is deleted from its copy.
 
-## Core files
+## The tree
 
-Always created by the zforge plan workflow:
+| File | Written by | What it holds |
+|------|-----------|---------------|
+| `00_design_spec.md` | Planner | The problem, who has it, what they need, where the feature ends |
+| `01_context.md` | Planner | Doc Map, key decisions, open questions |
+| `02_plan.md` | Planner | The technical approach and the phases |
+| `discussion.md` | Planner | Reasoning during planning, written while thinking |
+| `decision_review.md` | Planner appends, user answers | Decisions made without stopping for the user |
+| `05_progress_overview.md` | Planner | One row per phase, and what is still owed |
+| `05_progress/05_XX_*.md` | Whoever works the phase | The phase's brief and its result |
+| `session_log.md` | Planner | Which sessions touched the feature |
 
-| File | Owner | Purpose |
-|------|-------|---------|
-| `00_design_spec.md` | Planner | Problem, actors, requirements, boundary, acceptance vocabulary |
-| `01_context.md` | Planner | Doc Map, key decisions, open questions with owner and method |
-| `02_plan.md` | Planner | Technical plan, phase decomposition, Verification Matrix, environment assumptions, invariants |
-| `discussion.md` | Planner | Reasoning generated during planning — written while thinking, not after |
-| `decision_review.md` | Planner appends · user adjudicates | Decisions made without blocking, awaiting review |
-| `05_progress_overview.md` | **Planner only** | Phase status, standing flags |
-| `05_progress/05_XX_*.md` | One agent each | Per-phase contract, evidence, decisions, work log |
-| `session_log.md` | Planner | Which sessions touched this feature, and how they ended |
-
-Created when the feature needs them, never as empty placeholders:
+Created when the feature needs them:
 
 | File | When |
 |------|------|
 | Core patterns doc | The feature changes data models, abstractions or architectural patterns |
 | `03_integration_summary.md`, `04_integration_plan.md` | The plan spans backend and frontend |
-| `07_harness_conventions.md` | A phase learns something about how the project is run and observed that a later phase would otherwise pay for again |
+| `07_harness_conventions.md` | Someone learns how the project is run or observed, and a later phase would otherwise learn it again |
 | `05_progress/review.md` | The zforge review workflow has findings |
 | `06_post_deployment.md` | At completion |
-| `08_configuration.md`, `09_troubleshooting.md` | Config or gotchas emerge |
-| `10_`–`12_refactor_*` | The task is a refactoring rather than a new feature |
-| `.zforge-retro/*.md` | The zforge retro workflow is invoked |
+| `08_configuration.md`, `09_troubleshooting.md` | Configuration or gotchas emerge |
+| `.zforge-retro/*.md` | The zforge retro workflow is run |
 
-## Numbering
+## Phase files
 
-`00`–`02` and the `05` family have fixed prefixes. **Everything else is named for what it is** and numbered by creation order in whatever slot is free — the name carries the identity, the number only sorts. Register every document in the **Doc Map** in `01_context.md` with its purpose and which phases it binds.
+A phase file is the brief for one piece of work and the record of how it went.
 
-Running ledgers are unnumbered: `discussion.md`, `decision_review.md`, `session_log.md`. Each has a distinct job — reasoning during thinking, decisions settled, what happened when.
+The planner writes the brief: `## Goal`, `## Scope`, `## Read first`, `## Tasks`, `## Done when`. Whoever does the work writes the record: `## Result`, `## Decisions`, `## Open items`, and `## Where this stands` when the work stops part-way.
 
-## Ownership
+`> Status:` in the header is `Not started`, `In progress`, `Blocked` or `Done`. The planner sets `Done` after looking at the result.
 
-1. **`05_progress_overview.md` — planner only.** Implementation agents never write it. This is what prevents contested writes.
-2. **Phase files — one agent each.** An agent reads and writes its own phase file and the source files in its declared surface.
-3. **`## Acceptance` is planner-owned** even though it lives in the agent's file. The agent fills the *achieved* and *artifact* columns of `## Evidence Required`; the planner writes `## Acceptance` after independently verifying them.
-4. **`00_design_spec.md`** is not modified by agents unless the user says so.
-5. **`decision_review.md`** — agents record every decision in their phase file's `## Decisions` and mark its reach; at acceptance the planner promotes the `outward` rows — the ones **reaching beyond the feature's implementation** — and does not read the rest, which stay in the phase file where phase agents already read them. The ledger is an adjudication queue for the user, not an index of everything decided.
-6. **`07_harness_conventions.md` — written by whoever learns the fact, read by every phase.** The phase agent or the acceptance agent appends a row at the moment it learns how this project is run and observed; the planner binds the file into later phases' `## Required Context` and, at completion, graduates the facts still true into the project's conventions document.
+`## Result` says what was run and what it ran against. A check against a stand-in for the real thing, such as a mock, a simulator or a staging copy, names the stand-in.
 
-## Evidence
+## Who writes what
 
-Phases declare what class of evidence closes them, and the planner confirms it. `references/evidence-scale.md` is the home for all of it: the two axes — **E0–E4** for what was executed, **J0–J2** for what was judged — how to choose a class at plan time, how a row and its artifact stay attached, and how a shortfall is settled.
+- `05_progress_overview.md` is kept by the planner, so two sessions never write it at once.
+- A phase file is written by the one session working that phase.
+- `07_harness_conventions.md` is appended by whoever learns the fact.
+- `decision_review.md` holds the decisions the user would want a say in. Implementation conventions stay in the phase file's `## Decisions`.
 
-`02_plan.md`'s Verification Matrix declares the classes per phase, each phase's `## Evidence Required` inherits its row, and acceptance verifies every row against the artifact it names. Artifacts live in `/tmp/zforge/artifacts/{feature}/`, outside every repository, and are dropped when the feature closes.
+## Naming and numbering
 
-## Reporting
+`00`–`02` and the `05` family have fixed prefixes. Other documents are named for what they are and numbered by creation order. The Doc Map in `01_context.md` lists each with its purpose. `discussion.md`, `decision_review.md` and `session_log.md` are unnumbered.
 
-There is no signal protocol. Phase state is the `> Status:` header in the phase file; completion is delivered by the harness. The agent's final report is six lines — STATUS, REASON, EVIDENCE, DECISIONS, FILES, OPEN — in the shape the phase-agent contract states, and everything else belongs in the phase file. The agent sets `> Status:` to the state it reports; COMPLETED is set only by acceptance.
-
-Legacy `<!-- AGENT_SIGNAL:... -->` comments in pre-v3 feature directories are inert history.
-
-## Phase file sections
-
-`## Agent Prompt` (authoritative) · `## Required Context` · `## Evidence Required` · `## Environment Assumptions` · `## Checklist` · `## Decisions` · `## Open Items` · `## Files Created/Modified` · `## Session Log` · `## Resume Point` (only when the agent stopped early) · `## Acceptance`
-
-`## Open Items` is the single home for anything needing the planner or the user — question, error, blocker, or evidence gap — with a `kind` column distinguishing them.
-
-## Naming
-
-- Feature folders: `snake_case` — `ai_assistant/`
-- Phase files: `05_XX_description.md` — `05_01_backend_schema.md`
+- Feature folders: `snake_case`, such as `ai_assistant/`
+- Phase files: `05_XX_description.md`, such as `05_01_backend_schema.md`
 - Archive: `_archive/{name}__{date}.md`
 
-For the full file tree, ownership matrix, and per-section detail, see `references/full-template.md`.
+## Trees written under 4.x
+
+Phase files written under zforge 4.x carry `## Agent Prompt`, `## Evidence Required` and `## Acceptance` sections and status words such as `COMPLETED` and `REPORTED`. Read them as written. `COMPLETED` is `Done`; `REPORTED` is `In progress` with a result waiting for the planner.

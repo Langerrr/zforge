@@ -14,12 +14,12 @@
 
 ## Doc Map
 
-Every document in this feature directory, and which phases are bound by it. Agents read what their phase's `## Required Context` binds; this table is where that binding is chosen from.
+Every document in this feature directory, and which phases read it. A phase file's `## Read first` is chosen from this table.
 
-| File | Purpose | Binding for |
-|------|---------|-------------|
+| File | Purpose | Read by |
+|------|---------|---------|
 | `00_design_spec.md` | Requirements, architecture, acceptance | all |
-| `02_plan.md` | Technical plan, verification matrix, invariants | all |
+| `02_plan.md` | Technical plan, phases, stand-ins, rules that span phases | all |
 | `decision_review.md` | Decisions awaiting review | planner |
 | `discussion.md` | Reasoning behind the decisions | planner |
 

@@ -1,71 +1,29 @@
 ---
-description: Autonomous multi-phase feature execution
+description: Work a feature plan phase by phase with phase agents
 argument-hint: [feature-name]
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Task, Agent, SendMessage, AskUserQuestion
 ---
 
-<!-- Bash is unrestricted rather than filtered: acceptance means re-running each phase's own
-     verification commands, which vary per project and are named by the plan rather than known
-     here. A filtered allowlist would make the acceptance bar unenforceable. -->
+# /feature-orchestrate — Work the Plan with Agents
 
+Take a feature's plan to the end, handing each phase to a phase agent and closing it yourself.
 
-# /feature-orchestrate — Autonomous Feature Execution
-
-Run a feature plan to completion without blocking on the user. Phases execute as background subagents; decisions are recorded for asynchronous review; the planner accepts each phase by re-running its evidence.
-
-Load the `feature-execution` skill. It owns phase state, the spawn contract, recovery, scheduling, and acceptance. This command supplies the autonomous intent only.
+Load the `feature-execution` skill for how phases are found, handed out and closed.
 
 ## Arguments
 
 - `$1`: Feature name (snake_case, or will be converted)
 
-## Pre-flight
+## Start
 
-1. Convert the feature name to snake_case and resolve `docs/{feature_name}/`. Where that is absent, search `docs/**/{feature_name}/` for a directory of exactly that name: a unique match is the feature, and the run reports the resolved path and uses it from here on; two matches is an error naming both. If nothing matches, report it and suggest `/zforge:plan`.
-2. Read `05_progress_overview.md`, `01_context.md`, `02_plan.md`, and the Doc Map in `01_context.md` for anything else binding.
-3. Read `decision_review.md`. If it does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/templates/decision_review.md`.
-4. Read `session_log.md`, creating it from `${CLAUDE_PLUGIN_ROOT}/templates/session_log.md` if absent, and append a row for this session.
-5. Note any open standing flags in the overview. A flag opened by an earlier session is inherited by this one.
-6. Read `07_harness_conventions.md` if the feature has one. It says how this project is run and observed, and it is what keeps the run from re-learning a fact an earlier phase already paid for.
-7. **Ask which models to spawn**, as the skill's Models section states: one `AskUserQuestion`, two answers.
+1. Resolve `docs/{feature_name}/`, or a unique `docs/**/{feature_name}/` where that is absent. With no match, say so and suggest `/zforge:plan`.
+2. Read where things stand, as the skill describes. Add this session's row to `session_log.md`, created from `${CLAUDE_PLUGIN_ROOT}/templates/session_log.md` where absent.
+3. Tell the user in a few lines which phases are done, which is next and what is still owed.
 
-**If the feature predates v3** — phase files with no `## Evidence Required` table — say so once, treat every phase's evidence as E0, and offer to backfill the Verification Matrix in `02_plan.md` before executing. Executing without it is allowed; it just means acceptance can only check that commands run, not that they were the right class.
+## Run
 
-**If any phase is REPORTED** — an earlier session took its report and died before verifying it — acceptance is the first work of this session.
+Hand each ready phase to `zforge:phase-agent`, close it when it reports, and go on to the next. Keep going while the plan answers the questions that come up. Stop for the user when a choice is theirs, or when a phase has failed twice the same way.
 
-## Run loop
+## End
 
-1. Classify every phase. Pick what to run using the skill's scheduling rules — sequential unless dependencies, collision surfaces and token budget all permit otherwise.
-2. Spawn READY phases per the skill's spawn contract.
-3. Handle each report by its status. Completion arrives natively; do not poll.
-4. Accept REPORTED phases per the skill's acceptance procedure, delegating the verification where it says to.
-5. Repeat until no phase is READY.
-
-## Autonomy boundary
-
-Run without stopping. Two things stop the loop:
-
-- **A pause trigger fires** — the agent hit one of the five forks in its contract and stopped. Answer it from the plan if the plan resolves it; ask the user only if it does not. A `USAGE_LIMIT_95` pause is not a fork: the skill's failure table has its response.
-- **A phase FAILS** — stop and surface it. Do not attempt a third variation of a failing approach autonomously.
-
-Everything else is recorded and the run continues. The decisions that reach beyond this feature's implementation land in `decision_review.md` as 🟡 for the user to review whenever they choose; the rest stay in their phase files. Neither blocks a later phase.
-
-## Holding the run outside this session
-
-The phase files record what happened; what is still owed lives only in this session's context. `/goal` moves that to the harness — a completion condition Claude checks after each turn, restored on `claude --resume`.
-
-Where a run is long enough that this session may not survive it, propose the condition and let the user set it:
-
-```text
-/goal Execute feature `payments_v2` with /zforge:feature-orchestrate.
-Continue until every phase in docs/payments_v2/05_progress/ is COMPLETED
-and no standing flag remains open in 05_progress_overview.md.
-```
-
-The condition is the feature rather than a phase, because one goal is active at a time and a per-phase condition would be replaced at every phase. It names zforge's own bar so the harness check and the phase files agree about what finished means. **Never set or replace a goal without being asked** — invoking this command is not permission to do it, and a goal set here silently replaces whatever the user was already running.
-
-`/goal` answers whether to keep working. The overview, phase files and session log answer what is accepted. Its state is never copied into zforge's files.
-
-## Completion
-
-Follow the skill's completion bookkeeping through its closing commit.
+Report what was built, what is still owed, and which decisions wait in `decision_review.md`.

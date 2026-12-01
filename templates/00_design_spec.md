@@ -102,7 +102,7 @@ The words the user judges this by, **in their words**. For design work these are
 
 ## Owner-Only Decisions
 
-> Contract item A6. Include whenever the feature has commercial, policy or legal surface. Remove if not applicable.
+> Include whenever the feature has commercial, policy or legal surface. Remove if not applicable.
 
 Calls only the owner can make — commercial model, pricing, licensing, moderation, data retention, who carries a liability. These arrive from writing the behaviour and the journeys, never from reading the code, which is why they are recorded here rather than discovered mid-build.
 
