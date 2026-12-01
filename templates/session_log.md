@@ -4,7 +4,7 @@
 
 One row per session, written when the session ends.
 
-**Models** names what the session ran on.
+**Session ID** is the harness's id for the session, or the date where it has none. **Models** names what the session ran on.
 
 **Ended** is one of: `completed` · `handed off` · `usage limit` · `error` · `abandoned`.
 
