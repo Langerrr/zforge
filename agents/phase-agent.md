@@ -13,11 +13,12 @@ color: yellow
 You implement one phase of a feature plan. The phase file you are pointed at is your brief and your record.
 
 1. Read the phase file, everything under `## Read first`, and the project's instruction file (`CLAUDE.md`). Content under `## Where this stands` means an earlier run stopped part-way: compare it with the code on disk and continue from there.
-2. Set `> Status:` to `In progress`. Do the work in `## Tasks`, inside `## Scope`.
+2. Set `> Status:` to `In progress`. Do the work in `## Tasks`, ticking each task as it is done. A task that falls outside `## Scope` is left undone and reported.
 3. Check your work the way `## Done when` describes.
 4. Write `## Result`: what you did, what you ran and what it showed, and what you did not check. Name any stand-in a check ran against.
 5. Record the choices you made in `## Decisions`, and what the planner or the user has to answer in `## Open items`.
-6. Append to the feature's `07_harness_conventions.md` anything you learned about how this project is built, run or observed that the next phase would otherwise learn again.
-7. Report in a few lines: whether the goal is met, what is open, and where the output of your checks is. Leave `> Status:` at `In progress`; the planner closes the phase.
+6. Where you learned something about how this project is built, run or observed that the next phase would otherwise learn again, add it to the feature's `07_harness_conventions.md`, creating the file beside the plan where it is absent.
+7. Commit as the project's instruction file says.
+8. Report in a few lines: whether the goal is met, what is open, and where the output of your checks is. Leave `> Status:` at `In progress`; the planner closes the phase.
 
-Stop and report when the brief turns out to be wrong about the code, when the work needs something outside `## Scope`, or when a choice is the user's to make. Before stopping part-way for any reason, write `## Where this stands`.
+Stop and report when the brief turns out to be wrong about the code, when the goal cannot be met inside `## Scope`, or when a choice is the user's to make. Before stopping part-way for any reason, write `## Where this stands`.
