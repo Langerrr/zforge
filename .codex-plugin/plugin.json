@@ -1,7 +1,7 @@
 {
   "name": "zforge",
-  "version": "4.8.0+codex.20261110014819",
-  "description": "Durable state, contract and evidence layer for multi-session feature work: contract-bounded planning, autonomous phase orchestration with evidence-based acceptance, and ledger-versus-implementation review.",
+  "version": "5.0.0+codex.20261201131824",
+  "description": "A lightweight template framework for multi-session feature work: a stable document tree for a feature's spec, plan, phases and decisions, with thin commands to plan it, work it and see where it stands.",
   "author": {
     "name": "lan"
   },
@@ -10,8 +10,8 @@
   "keywords": [
     "planning",
     "workflow",
-    "evidence",
-    "orchestration"
+    "templates",
+    "documentation"
   ],
   "skills": [
     "./skills/",
@@ -19,8 +19,8 @@
   ],
   "interface": {
     "displayName": "zforge",
-    "shortDescription": "Contract-bounded planning, evidence-based acceptance, and phase orchestration.",
-    "longDescription": "zforge carries what must be true before a phase closes, what evidence proves it, what was decided along the way, and what is still open across multi-session feature work.",
+    "shortDescription": "A document tree and templates for multi-session feature work.",
+    "longDescription": "zforge gives a feature a folder of documents with stable names (spec, context, plan, one file per phase, decisions, progress) so any later session can find where the work stands.",
     "developerName": "lan",
     "category": "Productivity",
     "capabilities": [

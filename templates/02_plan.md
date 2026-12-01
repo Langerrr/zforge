@@ -10,6 +10,8 @@
 
 {Brief summary of the technical approach}
 
+<!-- Keep the sections below that apply to this feature and delete the rest. -->
+
 ---
 
 ## Database Schema
@@ -67,73 +69,41 @@ src/
 
 ## Implementation Phases
 
-Dependency edges are plan facts. **Scheduling is not** — whether two phases with disjoint edges actually run in parallel is a runtime call made by the orchestrator against the collision surface and the token budget.
-
-| Phase | Name | Depends on | Collision surface | Crosses | Description |
-|-------|------|-----------|-------------------|---------|-------------|
-| 1 | {Phase name} | None | {generated files, lockfiles, migrations, shared modules} | {`api → worker` over a queue, or `none`} | {What this phase covers} |
-| 2 | {Phase name} | 1 | | | {What this phase covers} |
-| 3 | {Phase name} | 2 | | | {What this phase covers} |
-
-`Crosses` names any boundary between independently deployed processes that the phase's surface touches — a call, a message, a shared store — or `none`. A phase with a crossing binds `distributed-architect:dist-check` in its `## Required Context`.
+| Phase | Name | Depends on | What it delivers |
+|-------|------|-----------|------------------|
+| 1 | {Phase name} | None | {What someone can look at when it is done} |
+| 2 | {Phase name} | 1 | |
+| 3 | {Phase name} | 2 | |
 
 ---
 
-## Verification Matrix
+## How we will know it works
 
-What each phase's gate will and will not cover, declared before any of it runs. Each phase's `## Evidence Required` table inherits its row from here. See `skills/template-conventions/references/evidence-scale.md`.
+For each thing the feature has to do, the check that would show it and what the check runs against.
 
-Where `07_harness_conventions.md` exists, read it before filling this in. It says which of this project's commands interact, which tear down state, and which can report a pass without checking anything — and a matrix built without those facts declares classes the harness cannot actually deliver.
-
-Mark each cell `✓` (will cover), `—` (will not), `n/a` (does not apply), or **`gap`** (should be covered and will not be — this opens a standing flag at the phase that first needs it).
-
-Two axes, two tables, because they are not comparable. **E** is what will be executed; **J** is what will be judged. Classes rank within an axis only.
-
-### E — execution
-
-| Phase | E1 pure logic | E2 boundary | E3 prod runtime | E4 real surface |
-|-------|---------------|-------------|-----------------|-----------------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-
-### J — judgement
-
-Fill this for any phase carrying a claim no test runner settles — a vocabulary the actor must find learnable, a format that must generalise, a boundary that must be in the right place. Name the method in the phase's evidence row; this table only declares the class it will reach.
-
-| Phase | J1 method stated and walked | J2 named referent | The claim being judged |
-|-------|------------------------------|-------------------|------------------------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-A phase with no judgement-shaped claim leaves its row `n/a` and that is a complete answer.
-
-**Read the columns, not the rows.** A column that is empty across every phase with a user-facing surface is a hole in the whole feature, and this table exists to make that visible now rather than after the last phase. An empty E4 column is a wiring hole. An empty J column under a spec whose acceptance came from the user's own vocabulary is the same hole one level up.
+| What must work | How it is checked | Against |
+|----------------|-------------------|---------|
+| {behaviour, in the user's terms} | {command, walk-through, measurement} | {the real system, or the stand-in used} |
 
 ---
 
-## Environment Assumptions
+## Stand-ins
 
-What the plan assumes exists, what is actually here, and what standing in for it defers.
+What takes the place of something real while the feature is built: a mock, a simulator, a local service, a staging copy.
 
-| # | Assumed | Actual | Substitution | What it defers | Phases affected |
-|---|---------|--------|--------------|----------------|-----------------|
-| S1 | {managed service, credential, vendor token} | {what exists locally} | {what will be used instead} | {which verification this postpones, and to when} | |
-
-A substitution with no deferral stated is a substitution nobody will remember to undo.
+| Real thing | Stand-in | What the stand-in cannot show | First use of the real thing |
+|------------|----------|-------------------------------|-----------------------------|
+| | | | |
 
 ---
 
-## Invariants
+## Rules that span phases
 
-Rules that must hold across phases. Each needs an owner phase that establishes it and a **re-check phase** — the last phase touching any of its call sites.
+Rules more than one phase has to keep, each with the phase that sets it up.
 
-| # | Invariant | Established by | Re-checked by | How it is checked |
-|---|-----------|---------------|---------------|-------------------|
-| I1 | | Phase {N} | Phase {M} | |
-
-An invariant with no re-check phase is verified by nobody: the phase file is both the unit of work and the unit of verification, so anything spanning phases falls between them.
+| # | Rule | Set up in | How it is checked |
+|---|------|-----------|-------------------|
+| R1 | | Phase {N} | |
 
 ---
 

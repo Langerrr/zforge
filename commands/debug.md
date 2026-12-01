@@ -30,17 +30,17 @@ Cross-service, cross-process, distributed races. Backward tracing from the sympt
 
 ## While debugging a planned feature
 
-If the failure is in a feature with a zforge directory, the ledger is evidence:
+If the failure is in a feature with a zforge directory, its documents are evidence:
 
 - `decision_review.md` may already contain the decision that caused this.
-- An open standing flag may already name this defect class — a bug in the gap a flag describes is a flag being discharged the expensive way.
-- The phase's `## Evidence Required` shows what was never verified, which is usually where to look first.
+- The overview's `## Still owed` may already name this gap.
+- The phase's `## Result` says what was checked and against what, and so what was not.
 
 ## After the fix
 
 Record it where it will be found again:
 
-- In a feature phase — `## Decisions` and `## Open Items`, so acceptance sees it.
-- Worth remembering beyond this feature — `compound-engineering:ce-compound` writes it to `docs/solutions/` so the next occurrence is a search rather than a re-investigation.
+- In a feature phase: `## Decisions` and `## Open items`.
+- Worth remembering beyond this feature: `compound-engineering:ce-compound` writes it to `docs/solutions/`, so the next occurrence is a search and not a second investigation.
 
-A fix with no test that fails without it is not finished.
+A fix comes with a test that fails without it.
