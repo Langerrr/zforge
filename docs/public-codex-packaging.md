@@ -7,7 +7,7 @@ That layout is intentionally not a public-directory packaging contract. OpenAI's
 If zforge is prepared for public Codex distribution later, add a build step that assembles a disposable package rather than changing the source layout:
 
 1. Create a clean distribution root with `.codex-plugin/plugin.json` and one top-level `skills/` directory.
-2. Copy the four shared skills and the nine Codex-only skills into that directory as real child directories.
+2. Copy the three shared skills and the eight Codex-only skills into that directory as real child directories.
 3. Include every template and reference used by those skills, rewriting package-relative links only in the generated output when necessary.
 4. Validate the assembled package against the current public ingestion contract and smoke-test it as an installed plugin.
 5. Keep the generated package out of the source-of-truth workflow so Claude and Codex authoring surfaces cannot drift from generated copies.
